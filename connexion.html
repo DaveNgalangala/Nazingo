@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <meta name="description" content="Connectez-vous à votre espace Nazingo.">
+  <title>Connexion — Nazingo</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #19382f;
+      background: #f4f6ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 48px, 1080px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 18px 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar {
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .back-link {
+      color: #64746d;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .back-link:hover {
+      color: #72952f;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .auth-card {
+      display: grid;
+      width: min(100%, 520px);
+      grid-template-columns: 1fr;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #e3e8dc;
+      border-radius: 24px;
+      background: #fbfcf8;
+      box-shadow: 0 18px 48px rgba(25, 56, 47, .08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -.055em;
+    }
+
+    .auth-form-column {
+      display: grid;
+      align-content: center;
+      padding: clamp(34px, 6vw, 64px);
+    }
+
+    .form-intro {
+      margin: 8px 0 30px;
+      color: #718078;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    .auth-form-wrap {
+      padding: clamp(22px, 4vw, 30px);
+      border-radius: 18px;
+      background: #19382f;
+      box-shadow: 0 12px 26px rgba(25, 56, 47, .12);
+    }
+
+    form {
+      display: grid;
+      gap: 17px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      color: #e5eee7;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #dfe5d8;
+      border-radius: 11px;
+      background: #fff;
+      color: #19382f;
+      font: inherit;
+      font-size: .93rem;
+    }
+
+    input::placeholder {
+      color: #9aa59e;
+    }
+
+    input:focus {
+      border-color: #9bc548;
+    }
+
+    .password-control {
+      position: relative;
+    }
+
+    .password-control input {
+      padding-right: 82px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      padding: 5px 0 5px 6px;
+      border: 0;
+      background: transparent;
+      color: #64746d;
+      cursor: pointer;
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 700;
+      transform: translateY(-50%);
+    }
+
+    .submit-button {
+      min-height: 48px;
+      margin-top: 3px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #d9ff74;
+      color: #19382f;
+      cursor: pointer;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 750;
+      transition: background .18s ease;
+    }
+
+    .submit-button:hover {
+      background: #c5ed5a;
+    }
+
+    .form-feedback {
+      margin: 14px 0 0;
+      color: #536f2e;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    .form-feedback[hidden] {
+      display: none;
+    }
+
+    footer {
+      padding: 18px 0;
+      color: #849087;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 32px, 1080px);
+      }
+
+      main {
+        padding: 18px 0;
+      }
+
+      .auth-card {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+      }
+
+      .auth-form-column {
+        padding: 32px;
+      }
+
+      .back-link {
+        font-size: .82rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .auth-form-column {
+        padding: 28px 24px;
+      }
+
+      .auth-form-wrap {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="back-link" href="index.html">Retour à l’accueil</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-card" aria-labelledby="page-title">
+      <div class="auth-form-column">
+        <h1 id="page-title">Connexion</h1>
+        <p class="form-intro">Saisissez vos identifiants pour continuer.</p>
+        <div class="auth-form-wrap">
+          <form id="login-form">
+            <div class="field">
+              <label for="text">Numéro de téléphone</label>
+              <input id="text" name="text" type="tel" autocomplete="username" placeholder="Votre numéro de téléphone" required>
+            </div>
+            <div class="field">
+              <label for="password">Mot de passe</label>
+              <div class="password-control">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+              </div>
+            </div>
+            <button class="submit-button" type="submit">Se connecter</button>
+          </form>
+        </div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Nazingo — Bon appétit !</div>
+  </footer>
+
+  <script>
+    (() => {
+      const password = document.getElementById("password");
+      const passwordToggle = document.getElementById("password-toggle");
+      const loginForm = document.getElementById("login-form");
+      const feedback = document.getElementById("form-feedback");
+
+      passwordToggle.addEventListener("click", () => {
+        const showPassword = password.type === "password";
+        password.type = showPassword ? "text" : "password";
+        passwordToggle.textContent = showPassword ? "Masquer" : "Afficher";
+        passwordToggle.setAttribute("aria-label", showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe");
+        passwordToggle.setAttribute("aria-pressed", String(showPassword));
+      });
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        feedback.textContent = "La connexion n’est pas encore reliée à un service.";
+        feedback.hidden = false;
+      });
+
+    })();
+  </script>
+</body>
+</html>

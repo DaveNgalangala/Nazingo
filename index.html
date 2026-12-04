@@ -805,7 +805,7 @@
             <button class="legal-button" type="button" data-feedback="La politique de confidentialité n’est pas encore disponible.">Politique de confidentialité</button>
           </div>
         </details>
-        <button class="login-button" id="login-button" type="button">Connexion</button>
+        <a class="login-button" href="connexion.html">Connexion</a>
         <button class="install-app" id="install-app" type="button">Installer l’application</button>
       </nav>
     </div>
@@ -894,7 +894,6 @@
       const primaryNav = document.getElementById("primary-nav");
       const legalMenu = document.querySelector(".legal-menu");
       const legalButtons = document.querySelectorAll(".legal-button");
-      const loginButton = document.getElementById("login-button");
       const installButton = document.getElementById("install-app");
       const navigationFeedback = document.getElementById("navigation-feedback");
       let deferredInstallPrompt = null;
@@ -923,12 +922,6 @@
           navigationFeedback.textContent = button.dataset.feedback;
           navigationFeedback.hidden = false;
         });
-      });
-
-      loginButton.addEventListener("click", () => {
-        closeMenu();
-        navigationFeedback.textContent = "La connexion n’est pas encore disponible.";
-        navigationFeedback.hidden = false;
       });
 
       window.addEventListener("beforeinstallprompt", (event) => {
