@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <meta name="description" content="Nazingo simplifie la découverte des menus : scannez, explorez les plats et choisissez en toute simplicité.">
+  <title>Nazingo — votre menu en mieux</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #19382f;
+      background: #f4f6ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100% - 48px, 1120px);
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      z-index: 5;
+      padding: 20px 0;
+    }
+
+    .navigation,
+    nav,
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .navigation {
+      position: relative;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 52px;
+      padding: 6px 10px 6px 16px;
+      border-radius: 17px;
+      background: transparent;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: #19382f;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .menu-toggle span + span {
+      margin-top: 4px;
+    }
+
+    .navigation.menu-open .menu-toggle span:first-child {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .navigation.menu-open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .navigation.menu-open .menu-toggle span:last-child {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .brand {
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 11px;
+      background: #d9ff74;
+      color: #19382f;
+      font-weight: 900;
+    }
+
+    nav {
+      gap: clamp(18px, 3vw, 34px);
+      color: #64746d;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    footer a:hover {
+      color: #83a93b;
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border: 1px solid #d9ff74;
+      border-radius: 999px;
+      background: #d9ff74;
+      color: #19382f;
+      transition: background .18s ease, border-color .18s ease;
+    }
+
+    .nav-cta:hover {
+      border-color: #c5ed5a;
+      background: #c5ed5a;
+    }
+
+    .legal-menu {
+      position: relative;
+    }
+
+    .legal-menu summary {
+      cursor: pointer;
+      list-style: none;
+      white-space: nowrap;
+    }
+
+    .legal-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .legal-menu summary::after {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 0 3px 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .legal-menu[open] summary::after {
+      margin-bottom: 0;
+      transform: rotate(225deg);
+    }
+
+    .legal-options {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 12;
+      display: grid;
+      min-width: 260px;
+      gap: 3px;
+      padding: 8px;
+      border: 1px solid #e3e8dc;
+      border-radius: 14px;
+      background: #fbfcf8;
+      box-shadow: 0 14px 30px rgba(25, 56, 47, .12);
+    }
+
+    .legal-button {
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #53645a;
+      cursor: pointer;
+      font: inherit;
+      font-size: .86rem;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .legal-button:hover {
+      background: #f0f4e9;
+      color: #19382f;
+    }
+
+    .legal-button:focus-visible,
+    .legal-menu summary:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .install-app {
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #19382f;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .18s ease;
+    }
+
+    .install-app:hover {
+      background: #2b5043;
+    }
+
+    .install-app:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .login-button {
+      padding: 8px 14px;
+      border: 1px solid #dfe5d8;
+      border-radius: 999px;
+      background: transparent;
+      color: #19382f;
+      cursor: pointer;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease;
+    }
+
+    .login-button:hover {
+      border-color: #cbd7bd;
+      background: #f2f6eb;
+    }
+
+    .login-button:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .navigation-feedback {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      z-index: 20;
+      width: max-content;
+      max-width: min(520px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 13px 17px;
+      border-radius: 12px;
+      background: #19382f;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(25, 56, 47, .18);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 32px 0 74px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 390px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      overflow: hidden;
+      padding: clamp(32px, 6vw, 72px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: #19382f;
+      color: #fff;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #d9ff74;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5.4vw, 4.8rem);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: 1.02;
+    }
+
+    h1 span {
+      color: #d9ff74;
+    }
+
+    .description {
+      max-width: 400px;
+      margin: 10px 0 26px;
+      color: #c4d2cb;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 17px 13px 20px;
+      border-radius: 999px;
+      background: #d9ff74;
+      color: #19382f;
+      font-size: .92rem;
+      font-weight: 750;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .primary-link:hover {
+      transform: translateY(-2px);
+      background: #e4ff9b;
+    }
+
+    .arrow {
+      font-size: 1.1rem;
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 270px;
+      place-items: center;
+    }
+
+    .sun-art {
+      position: relative;
+      width: min(100%, 390px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .cloud {
+      will-change: transform;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 22px 0 0;
+      padding: 20px 8px;
+      border: 1px solid #e3e8dc;
+      border-radius: 18px;
+      background: #fbfcf8;
+    }
+
+    .stat {
+      padding: 4px 14px;
+      text-align: center;
+    }
+
+    .stat + .stat {
+      border-left: 1px solid #e3e8dc;
+    }
+
+    .stat strong {
+      display: block;
+      color: #19382f;
+      font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+      letter-spacing: -.05em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 5px;
+      color: #75827b;
+      font-size: .84rem;
+    }
+
+    .menu-section {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 78px);
+      margin-top: 76px;
+      padding: clamp(28px, 5vw, 56px);
+      border: 1px solid #e3e8dc;
+      border-radius: 26px;
+      background: #eaf0e5;
+      scroll-margin-top: 24px;
+    }
+
+    .menu-copy .eyebrow {
+      margin-bottom: 12px;
+      color: #72952f;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      letter-spacing: -.06em;
+      line-height: 1.1;
+    }
+
+    .section-intro {
+      max-width: 420px;
+      margin: 16px 0 24px;
+      color: #68776f;
+      font-size: .94rem;
+      line-height: 1.65;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .benefits li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #3e5549;
+      font-size: .9rem;
+    }
+
+    .benefits li::before {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      place-items: center;
+      border-radius: 50%;
+      background: #d9ff74;
+      color: #19382f;
+      content: "✓";
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .scan-visual {
+      display: grid;
+      min-height: 360px;
+      place-items: center;
+    }
+
+    .scan-stage {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+
+    .qr-frame {
+      position: relative;
+      display: grid;
+      width: min(276px, 100%);
+      aspect-ratio: 1;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #e4e9df;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(25, 56, 47, .08);
+      transition: border-color .6s ease, box-shadow .6s ease;
+    }
+
+    .qr-frame.is-scanning {
+      border-color: #cbd9b6;
+      box-shadow: 0 0 14px rgba(155, 197, 72, .12);
+    }
+
+    .qr-code {
+      display: grid;
+      grid-template-columns: repeat(21, 8px);
+      grid-template-rows: repeat(21, 8px);
+      gap: 1px;
+      padding: 20px;
+    }
+
+    .qr-module {
+      width: 8px;
+      height: 8px;
+      background: transparent;
+      transition: background-color .2s ease;
+    }
+
+    .qr-module.is-dark {
+      background: #19382f;
+    }
+
+    .qr-module.is-scanned.is-dark {
+      background: #759946;
+    }
+
+    .qr-module.is-scanned:not(.is-dark) {
+      background: #e9f1dd;
+    }
+
+    .scan-beam {
+      position: absolute;
+      top: 44px;
+      right: 44px;
+      left: 44px;
+      z-index: 1;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(155, 197, 72, .8) 12%, #9bc548 50%, rgba(155, 197, 72, .8) 88%, transparent);
+      border-radius: 999px;
+      box-shadow: 0 0 9px rgba(155, 197, 72, .45);
+      pointer-events: none;
+      transform: translateY(0);
+    }
+
+    .scan-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      color: #65756b;
+      font-size: .7rem;
+      transition: color .6s ease;
+    }
+
+    .scan-status::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9bc548;
+      content: "";
+      transition: background .6s ease, box-shadow .6s ease;
+    }
+
+    .scan-status.is-ready {
+      color: #577522;
+      font-weight: 700;
+    }
+
+    .scan-status.is-ready::before {
+      background: #72952f;
+      box-shadow: 0 0 0 3px rgba(114, 149, 47, .12);
+    }
+
+    footer {
+      padding: 22px 0;
+      background: #19382f;
+      color: #c4d2cb;
+      font-size: .84rem;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding-top: 18px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        left: 0;
+        z-index: 10;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        border: 1px solid #e3e8dc;
+        border-radius: 16px;
+        background: #fbfcf8;
+        box-shadow: 0 14px 30px rgba(25, 56, 47, .12);
+      }
+
+      .navigation.menu-open nav {
+        display: flex;
+      }
+
+      nav a {
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+
+      .legal-menu summary {
+        padding: 12px 14px;
+      }
+
+      .legal-options {
+        position: static;
+        min-width: 0;
+        margin: 0 8px 6px 14px;
+        padding: 4px;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .legal-button {
+        width: 100%;
+        padding: 10px 12px;
+      }
+
+      .install-app {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 42px 32px 22px;
+        text-align: center;
+      }
+
+      .hero-copy {
+        margin: 0 auto;
+      }
+
+      .description {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .art {
+        min-height: 210px;
+      }
+
+      .sun-art {
+        width: min(82%, 330px);
+      }
+
+      .menu-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 54px;
+        padding: 28px;
+      }
+
+      .scan-visual {
+        min-height: 330px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        width: min(100% - 32px, 1120px);
+      }
+
+      header {
+        padding: 19px 0;
+      }
+
+      .navigation {
+        padding-left: 12px;
+        border-radius: 14px;
+      }
+
+      nav {
+        font-size: .8rem;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 36px 20px 16px;
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 10vw, 3.25rem);
+      }
+
+      .art {
+        min-height: 185px;
+      }
+
+      .stats {
+        padding: 16px 3px;
+      }
+
+      .menu-section {
+        gap: 24px;
+        margin-top: 42px;
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .qr-frame {
+        width: min(276px, 100%);
+      }
+
+      .stat {
+        padding: 3px 6px;
+      }
+
+      .stat span {
+        font-size: .72rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navigation">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="primary-nav" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a class="nav-cta" href="#carte">La carte</a>
+        <details class="legal-menu">
+          <summary>Informations légales</summary>
+          <div class="legal-options">
+            <button class="legal-button" type="button" data-feedback="Les conditions générales d’utilisation ne sont pas encore disponibles.">Conditions générales d’utilisation</button>
+            <button class="legal-button" type="button" data-feedback="La politique de confidentialité n’est pas encore disponible.">Politique de confidentialité</button>
+          </div>
+        </details>
+        <button class="login-button" id="login-button" type="button">Connexion</button>
+        <button class="install-app" id="install-app" type="button">Installer l’application</button>
+      </nav>
+    </div>
+  </header>
+  <p class="navigation-feedback" id="navigation-feedback" role="status" aria-live="polite" hidden></p>
+
+  <main class="container" id="accueil">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <h1 id="main-title">Votre menu en mieux.<br><span>Scanner et c’est fait.</span></h1>
+        <p class="description">Un petit scan, et vos envies trouvent leur bonheur. Simple, rapide et pensé pour vous.</p>
+        <a class="primary-link" href="#carte">Scanner un menu <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="art">
+        <svg class="sun-art" viewBox="0 0 640 320" role="img" aria-label="Un soleil stylisé accompagné de deux nuages">
+          <defs>
+            <radialGradient id="sunGradient" cx="38%" cy="32%">
+              <stop offset="0" stop-color="#fff3bc"/>
+              <stop offset=".68" stop-color="#f8c56d"/>
+              <stop offset="1" stop-color="#eaa64e"/>
+            </radialGradient>
+            <linearGradient id="cloudGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfcf8"/>
+              <stop offset="1" stop-color="#e6eddf"/>
+            </linearGradient>
+          </defs>
+          <circle cx="320" cy="155" r="83" fill="#d9ff74" opacity=".08"/>
+          <g fill="none" stroke="#d9ff74" stroke-linecap="round" stroke-width="2.5" opacity=".8">
+            <path d="M320 43v18M320 249v18M208 155h18M414 155h18M241 76l13 13M386 221l13 13M399 76l-13 13M254 221l-13 13"/>
+          </g>
+          <circle cx="320" cy="155" r="65" fill="url(#sunGradient)"/>
+          <g class="cloud" id="cloud-left" fill="url(#cloudGradient)">
+            <path d="M74 221c-18 0-29-10-29-24 0-13 10-23 24-24 4-19 20-31 39-28 12 2 21 10 25 21 17-4 32 9 32 26 0 16-12 29-29 29z"/>
+          </g>
+          <g class="cloud" id="cloud-right" fill="url(#cloudGradient)">
+            <path d="M437 241c-16 0-26-9-26-22 0-12 9-21 22-22 4-17 18-28 35-26 11 2 19 9 23 19 16-3 30 8 30 24 0 15-11 27-27 27z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stats" id="statistiques" aria-label="Les atouts de Nazingo">
+      <div class="stat"><strong>100+</strong><span>Restaurants partenaires</span></div>
+      <div class="stat"><strong>5000+</strong><span>Scans réalisés</span></div>
+      <div class="stat"><strong>100%</strong><span>Client satisfait</span></div>
+    </section>
+
+    <section class="menu-section" id="carte" aria-labelledby="menu-title">
+      <div class="menu-copy">
+        <span class="eyebrow">Un scan suffit</span>
+        <h2 id="menu-title">Le menu s’ouvre en un instant.</h2>
+        <p class="section-intro">Pointez votre téléphone vers le QR code pour consulter la carte, simplement et sans installer d’application.</p>
+        <ul class="benefits">
+          <li>Scannez en un geste</li>
+          <li>Consultez le menu sur votre téléphone</li>
+          <li>Choisissez à votre rythme</li>
+        </ul>
+      </div>
+      <div class="scan-visual" role="img" aria-label="Animation d’un code QR en cours de scan">
+        <div class="scan-stage">
+          <div class="qr-frame">
+            <div class="qr-code" id="qr-code" aria-hidden="true"></div>
+            <div class="scan-beam" id="scan-beam" aria-hidden="true"></div>
+          </div>
+          <p class="scan-status" id="scan-status">Prêt à scanner</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 Nazingo — Bon appétit !</span>
+      <div class="footer-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#carte">La carte</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const navigation = document.querySelector(".navigation");
+      const menuToggle = document.getElementById("menu-toggle");
+      const primaryNav = document.getElementById("primary-nav");
+      const legalMenu = document.querySelector(".legal-menu");
+      const legalButtons = document.querySelectorAll(".legal-button");
+      const loginButton = document.getElementById("login-button");
+      const installButton = document.getElementById("install-app");
+      const navigationFeedback = document.getElementById("navigation-feedback");
+      let deferredInstallPrompt = null;
+
+      function closeMenu() {
+        navigation.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        navigation.classList.toggle("menu-open", !isOpen);
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      });
+
+      primaryNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      legalButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          legalMenu.open = false;
+          closeMenu();
+          navigationFeedback.textContent = button.dataset.feedback;
+          navigationFeedback.hidden = false;
+        });
+      });
+
+      loginButton.addEventListener("click", () => {
+        closeMenu();
+        navigationFeedback.textContent = "La connexion n’est pas encore disponible.";
+        navigationFeedback.hidden = false;
+      });
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        navigationFeedback.textContent = "Nazingo est installée sur cet appareil.";
+        navigationFeedback.hidden = false;
+        installButton.textContent = "Application installée";
+        installButton.disabled = true;
+      });
+
+      installButton.addEventListener("click", async () => {
+        closeMenu();
+
+        if (!deferredInstallPrompt) {
+          navigationFeedback.textContent = "Pour installer Nazingo, ouvrez le menu de partage ou du navigateur et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».";
+          navigationFeedback.hidden = false;
+          return;
+        }
+
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        await promptEvent.prompt();
+        const result = await promptEvent.userChoice;
+        navigationFeedback.textContent = result.outcome === "accepted"
+          ? "Installation acceptée."
+          : "Installation annulée.";
+        navigationFeedback.hidden = false;
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+          closeMenu();
+          menuToggle.focus();
+        }
+      });
+
+      window.matchMedia("(min-width: 761px)").addEventListener("change", closeMenu);
+
+      const qrCode = document.getElementById("qr-code");
+
+      function finderModule(row, column, top, left) {
+        const localRow = row - top;
+        const localColumn = column - left;
+        if (localRow < 0 || localRow > 6 || localColumn < 0 || localColumn > 6) return null;
+        return localRow === 0 || localRow === 6 || localColumn === 0 || localColumn === 6 ||
+          (localRow >= 2 && localRow <= 4 && localColumn >= 2 && localColumn <= 4);
+      }
+
+      const finderPositions = [[0, 0], [0, 14], [14, 0]];
+
+      for (let row = 0; row < 21; row += 1) {
+        for (let column = 0; column < 21; column += 1) {
+          let isDark = null;
+
+          for (const [top, left] of finderPositions) {
+            const finderValue = finderModule(row, column, top, left);
+            if (finderValue !== null) {
+              isDark = finderValue;
+              break;
+            }
+          }
+
+          if (isDark === null) {
+            isDark = row === 6 || column === 6
+              ? (row + column) % 2 === 0
+              : (row * 17 + column * 31 + row * column * 7) % 11 < 5;
+          }
+
+          const module = document.createElement("span");
+          module.className = isDark ? "qr-module is-dark" : "qr-module";
+          module.dataset.row = String(row);
+          qrCode.appendChild(module);
+        }
+      }
+
+      const qrFrame = document.querySelector(".qr-frame");
+      const scanBeam = document.getElementById("scan-beam");
+      const qrModules = qrCode.querySelectorAll(".qr-module");
+      let scanDistance = 0;
+
+      function sizeScanBeam() {
+        const frameBounds = qrFrame.getBoundingClientRect();
+        const codeBounds = qrCode.getBoundingClientRect();
+        const padding = parseFloat(window.getComputedStyle(qrCode).paddingTop);
+        const frameTop = frameBounds.top + qrFrame.clientTop;
+        const frameLeft = frameBounds.left + qrFrame.clientLeft;
+
+        scanBeam.style.top = `${codeBounds.top - frameTop + padding}px`;
+        scanBeam.style.left = `${codeBounds.left - frameLeft + padding}px`;
+        scanBeam.style.right = `${qrFrame.clientWidth - (codeBounds.right - frameLeft - padding)}px`;
+        scanDistance = qrCode.clientHeight - padding * 2 - scanBeam.offsetHeight;
+      }
+
+      sizeScanBeam();
+      window.addEventListener("resize", sizeScanBeam);
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const leftCloud = document.getElementById("cloud-left");
+        const rightCloud = document.getElementById("cloud-right");
+        const scanStatus = document.getElementById("scan-status");
+        const start = performance.now();
+        let lastReadyState = null;
+        let lastScannedRow = -1;
+
+        function animate(now) {
+          const time = (now - start) / 1000;
+          leftCloud.setAttribute("transform", `translate(${Math.sin(time * 0.6) * 3} ${Math.sin(time * 0.8) * 1.5})`);
+          rightCloud.setAttribute("transform", `translate(${Math.sin(time * 0.5 + 1.8) * 2.5} ${Math.sin(time * 0.7 + 1) * 1.5})`);
+
+          const cycleProgress = (time % 5.2) / 5.2;
+          const scanProgress = (1 - Math.cos(cycleProgress * Math.PI * 2)) / 2;
+          const scannedRows = Math.min(21, Math.ceil(scanProgress * 21));
+          const isReady = scannedRows === 21;
+          scanBeam.style.transform = `translateY(${scanProgress * scanDistance}px)`;
+          scanBeam.style.opacity = String(.45 + Math.sin(scanProgress * Math.PI) * .25);
+
+          if (scannedRows !== lastScannedRow) {
+            qrModules.forEach((module) => {
+              module.classList.toggle("is-scanned", Number(module.dataset.row) < scannedRows);
+            });
+            lastScannedRow = scannedRows;
+          }
+
+          if (isReady !== lastReadyState) {
+            scanStatus.textContent = isReady ? "Menu prêt à explorer" : "Scan en cours...";
+            scanStatus.classList.toggle("is-ready", isReady);
+            qrFrame.classList.toggle("is-scanning", !isReady);
+            lastReadyState = isReady;
+          }
+
+          window.requestAnimationFrame(animate);
+        }
+
+        window.requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+</body>
+</html>
