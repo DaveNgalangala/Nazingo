@@ -161,6 +161,19 @@
       padding-right: 82px;
     }
 
+    .forgot-link {
+      display: block;
+      margin-top: -7px;
+      color: #d9ff74;
+      font-size: .82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .forgot-link:hover {
+      color: #c5ed5a;
+    }
+
     .password-toggle {
       position: absolute;
       top: 50%;
@@ -204,6 +217,20 @@
 
     .form-feedback[hidden] {
       display: none;
+    }
+
+    .signup-link {
+      margin: 20px 0 0;
+      color: #718078;
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    .signup-link a {
+      color: #526f2e;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     footer {
@@ -271,8 +298,8 @@
         <div class="auth-form-wrap">
           <form id="login-form">
             <div class="field">
-              <label for="text">Numéro de téléphone</label>
-              <input id="text" name="text" type="tel" autocomplete="username" placeholder="Votre numéro de téléphone" required>
+              <label for="phone">Numéro de téléphone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Votre numéro de téléphone" required>
             </div>
             <div class="field">
               <label for="password">Mot de passe</label>
@@ -281,9 +308,11 @@
                 <button class="password-toggle" id="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
               </div>
             </div>
+            <a class="forgot-link" href="mot-de-passe-oublie.html">Mot de passe oublié ?</a>
             <button class="submit-button" type="submit">Se connecter</button>
           </form>
         </div>
+        <p class="signup-link">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
         <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></p>
       </div>
     </section>

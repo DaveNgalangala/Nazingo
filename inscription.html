@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <meta name="description" content="Créez votre compte Nazingo.">
+  <title>Créer un compte — Nazingo</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #19382f;
+      background: #f4f6ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 48px, 1080px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 18px 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .back-link {
+      color: #64746d;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .back-link:hover {
+      color: #72952f;
+    }
+
+    main {
+      display: grid;
+      flex: 1;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .auth-card {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #e3e8dc;
+      border-radius: 24px;
+      background: #fbfcf8;
+      box-shadow: 0 18px 48px rgba(25, 56, 47, .08);
+    }
+
+    .auth-content {
+      padding: clamp(34px, 6vw, 48px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -.055em;
+    }
+
+    .intro {
+      margin: 8px 0 26px;
+      color: #718078;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    .auth-form-wrap {
+      padding: clamp(22px, 4vw, 30px);
+      border-radius: 18px;
+      background: #19382f;
+      box-shadow: 0 12px 26px rgba(25, 56, 47, .12);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field-help {
+      color: #c4d2cb;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+
+    .photo-upload {
+      position: relative;
+      display: flex;
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .photo-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .photo-upload-trigger {
+      display: grid;
+      width: 56px;
+      height: 46px;
+      place-items: center;
+      border: 0;
+      border-radius: 14px;
+      background: #d9ff74;
+      color: #19382f;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .photo-upload-trigger:hover {
+      background: #c5ed5a;
+    }
+
+    .photo-input:focus-visible + .photo-upload-trigger {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .photo-upload-icon {
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .photo-upload-selected {
+      width: 100%;
+      color: #c4d2cb;
+      font-size: .76rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .photo-field > label {
+      width: 100%;
+      text-align: right;
+    }
+
+    .phone-field {
+      grid-column: 1 / -1;
+    }
+
+    .phone-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 18px;
+    }
+
+    .phone-requirements {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 6px 10px;
+      min-height: 70px;
+      margin: 0;
+      padding: 11px 13px;
+      border: 1px solid rgba(229, 238, 231, .2);
+      border-radius: 11px;
+      color: #d3ded7;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+
+    .phone-tip {
+      align-self: center;
+      min-height: 2.8em;
+      margin: 0;
+    }
+
+    .phone-tip-count {
+      color: #d9ff74;
+      font-size: .7rem;
+      white-space: nowrap;
+    }
+
+    .phone-feedback {
+      min-height: 1.4em;
+      color: #c4d2cb;
+      font-size: .74rem;
+      line-height: 1.4;
+    }
+
+    label {
+      color: #e5eee7;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #dfe5d8;
+      border-radius: 11px;
+      background: #fff;
+      color: #19382f;
+      font: inherit;
+      font-size: .93rem;
+    }
+
+    input::placeholder,
+    select:invalid {
+      color: #9aa59e;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #9bc548;
+    }
+
+    select:disabled {
+      background: #e9eee5;
+      color: #8a968e;
+      cursor: not-allowed;
+    }
+
+    .signup-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 16px;
+    }
+
+    .signup-form > .field:first-child {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .photo-field {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .field-full,
+    .signup-form .phone-field,
+    .signup-form .photo-upload-selected,
+    .signup-form .submit-button {
+      grid-column: 1 / -1;
+    }
+
+    .submit-button {
+      min-height: 48px;
+      margin-top: 3px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #d9ff74;
+      color: #19382f;
+      cursor: pointer;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 750;
+      transition: background .18s ease;
+    }
+
+    .submit-button:hover {
+      background: #c5ed5a;
+    }
+
+    .demo-note,
+    .form-feedback {
+      color: #718078;
+      font-size: .84rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .demo-note {
+      margin: 18px 0 0;
+    }
+
+    .form-feedback {
+      margin: 14px 0 0;
+    }
+
+    .form-feedback[hidden] {
+      display: none;
+    }
+
+    footer {
+      padding: 18px 0;
+      color: #849087;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 24px, 1080px);
+      }
+
+      main {
+        padding: 18px 0;
+      }
+
+      .auth-content {
+        --content-padding-x: 16px;
+        padding: 24px 16px;
+      }
+
+      .auth-form-wrap {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .back-link {
+        font-size: .82rem;
+      }
+
+      .signup-form {
+        grid-template-columns: minmax(0, 1fr) max-content;
+        column-gap: 10px;
+        row-gap: 18px;
+      }
+
+      .signup-form > .field:first-child {
+        grid-column: 1;
+      }
+
+      .signup-form > .field:not(:first-child):not(.photo-field),
+      .signup-form .photo-upload-selected,
+      .signup-form .submit-button {
+        grid-column: 1 / -1;
+      }
+
+      .photo-field {
+        grid-column: 2;
+        grid-row: 1;
+        width: max-content;
+      }
+
+      .photo-field > label {
+        width: auto;
+        white-space: nowrap;
+      }
+
+      .photo-upload-trigger {
+        height: 50px;
+      }
+
+      .phone-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .photo-upload-selected {
+        text-align: left;
+      }
+
+      input,
+      select {
+        min-height: 50px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .auth-content {
+        --content-padding-x: 14px;
+        padding: 22px 14px;
+      }
+
+      .auth-form-wrap {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="back-link" href="connexion.html">Retour à la connexion</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-card" aria-labelledby="page-title">
+      <div class="auth-content">
+        <h1 id="page-title">Créer un compte</h1>
+        <p class="intro">Renseignez les informations de votre restaurant pour créer votre espace.</p>
+        <div class="auth-form-wrap">
+          <form class="signup-form" id="signup-form">
+            <div class="field">
+              <label for="restaurant-name">Nom du restaurant</label>
+              <input id="restaurant-name" name="restaurant-name" type="text" autocomplete="organization" placeholder="Ex. Le Jardin" required>
+            </div>
+            <div class="field photo-field">
+              <label for="profile-photo">Photo de profil</label>
+              <div class="photo-upload">
+                <input class="photo-input" id="profile-photo" name="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-help">
+                <label class="photo-upload-trigger" for="profile-photo" aria-label="Ajouter une photo de profil">
+                  <span class="photo-upload-icon" aria-hidden="true">+</span>
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="restaurant-type">Type du restaurant</label>
+              <select id="restaurant-type" name="restaurant-type" required>
+                <option value="" selected disabled>Choisir un type</option>
+                <option>Fast-food</option>
+                <option>Café</option>
+                <option>Restaurant traditionnel</option>
+                <option>Grillades</option>
+                <option>Pizzeria</option>
+                <option>Pâtisserie</option>
+                <option>Boulangerie</option>
+                <option>Bar / lounge</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manager-name">Nom du gérant</label>
+              <input id="manager-name" name="manager-name" type="text" autocomplete="name" placeholder="Nom du gérant" required>
+            </div>
+            <div class="field phone-field">
+              <label for="phone">Numéro de téléphone</label>
+              <div class="phone-layout">
+                <div class="field">
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Choisir un pays" aria-describedby="phone-requirements phone-feedback" required>
+                  <span class="phone-feedback" id="phone-feedback" role="status" aria-live="polite">Choisissez votre pays pour afficher le préfixe requis.</span>
+                </div>
+                <div class="phone-requirements" id="phone-requirements">
+                  <p class="phone-tip" id="phone-tip" aria-live="off"></p>
+                  <span class="phone-tip-count" id="phone-tip-count" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label for="address">Adresse</label>
+              <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Adresse du restaurant" required>
+            </div>
+            <div class="field">
+              <label for="country">Pays</label>
+              <select id="country" name="country" required>
+                <option value="" selected disabled>Choisir un pays</option>
+                <option value="rdc">RDC</option>
+                <option value="congo-brazzaville">Congo-Brazzaville</option>
+                <option value="angola">Angola</option>
+                <option value="gabon">Gabon</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">Ville</label>
+              <select id="city" name="city" required disabled aria-describedby="city-help">
+                <option value="" selected disabled>Sélectionnez d’abord un pays</option>
+              </select>
+              <span id="city-help" class="field-help">Choisissez un pays pour afficher les principales villes.</span>
+            </div>
+            <div class="field field-full">
+              <label for="email">Adresse e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Mot de passe</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum" required>
+            </div>
+            <div class="field">
+              <label for="password-confirm">Confirmer le mot de passe</label>
+              <input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe" required>
+            </div>
+            <button class="submit-button" type="submit">Confirmer la création du compte</button>
+          </form>
+        </div>
+        <p class="demo-note">La création de compte n’est pas encore activée. Ce formulaire ne crée ni ne transmet aucun compte.</p>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Nazingo — Bon appétit !</div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById("signup-form");
+      const password = document.getElementById("password");
+      const confirmation = document.getElementById("password-confirm");
+      const country = document.getElementById("country");
+      const city = document.getElementById("city");
+      const phone = document.getElementById("phone");
+      const phoneFeedback = document.getElementById("phone-feedback");
+      const phoneTip = document.getElementById("phone-tip");
+      const phoneTipCount = document.getElementById("phone-tip-count");
+      const profilePhoto = document.getElementById("profile-photo");
+      const profilePhotoHelp = document.getElementById("profile-photo-help");
+      const feedback = document.getElementById("form-feedback");
+      const phonePrefixes = {
+        rdc: "+243",
+        "congo-brazzaville": "+242",
+        angola: "+244",
+        gabon: "+241"
+      };
+      const citiesByCountry = {
+        rdc: ["Kinshasa", "Lubumbashi", "Mbuji-Mayi", "Kisangani", "Goma", "Bukavu", "Kananga", "Likasi", "Kolwezi", "Matadi"],
+        "congo-brazzaville": ["Brazzaville", "Pointe-Noire", "Dolisie", "Nkayi", "Ouesso", "Owando"],
+        angola: ["Luanda", "Huambo", "Lobito", "Benguela", "Lubango", "Malanje", "Namibe", "Kuito"],
+        gabon: ["Libreville", "Port-Gentil", "Franceville", "Oyem", "Moanda", "Lambaréné", "Mouila"]
+      };
+      let phoneTipIndex = 0;
+
+      function renderPhoneTip() {
+        const prefix = phonePrefixes[country.value];
+        const tips = [
+          prefix
+            ? `Préfixe obligatoire : le numéro doit commencer par ${prefix}.`
+            : "Sélectionnez votre pays pour afficher le préfixe téléphonique requis.",
+          "Le numéro doit être enregistré sur WhatsApp.",
+          "La ligne doit rester active et joignable en permanence."
+        ];
+
+        phoneTip.textContent = tips[phoneTipIndex];
+        phoneTipCount.textContent = `${phoneTipIndex + 1} / ${tips.length}`;
+      }
+
+      renderPhoneTip();
+      window.setInterval(() => {
+        phoneTipIndex = (phoneTipIndex + 1) % 3;
+        renderPhoneTip();
+      }, 3500);
+
+      function validatePasswordMatch() {
+        confirmation.setCustomValidity(
+          confirmation.value && confirmation.value !== password.value
+            ? "Les mots de passe ne correspondent pas."
+            : ""
+        );
+      }
+
+      password.addEventListener("input", validatePasswordMatch);
+      confirmation.addEventListener("input", validatePasswordMatch);
+
+      profilePhoto.addEventListener("change", () => {
+        const selectedPhoto = profilePhoto.files[0];
+        profilePhotoHelp.textContent = selectedPhoto
+          ? `Photo choisie : ${selectedPhoto.name}. Elle ne sera pas envoyée depuis cette maquette.`
+          : "Aucune photo choisie. La photo ne sera pas envoyée depuis cette maquette.";
+      });
+
+      function validatePhone() {
+        const prefix = phonePrefixes[country.value];
+        const normalizedPhone = phone.value.replace(/[\s().-]/g, "");
+
+        if (!prefix) {
+          phone.placeholder = "Choisir un pays";
+          phone.setCustomValidity(phone.value ? "Choisissez votre pays pour vérifier le préfixe du numéro." : "");
+          phoneFeedback.textContent = "Choisissez votre pays pour afficher le préfixe requis.";
+          return;
+        }
+
+        phone.placeholder = `Ex. ${prefix} ...`;
+        if (!phone.value) {
+          phone.setCustomValidity("");
+          phoneFeedback.textContent = `Le numéro doit commencer par ${prefix}.`;
+          return;
+        }
+
+        if (!normalizedPhone.startsWith(prefix)) {
+          phone.setCustomValidity(`Le numéro doit commencer par ${prefix}.`);
+          phoneFeedback.textContent = `Ajoutez le préfixe ${prefix} au début du numéro.`;
+          return;
+        }
+
+        const nationalNumber = normalizedPhone.slice(prefix.length);
+        if (!/^\d{6,12}$/.test(nationalNumber)) {
+          phone.setCustomValidity("Saisissez un numéro valide après le préfixe du pays.");
+          phoneFeedback.textContent = `Après ${prefix}, saisissez les chiffres de votre numéro.`;
+          return;
+        }
+
+        phone.setCustomValidity("");
+        phoneFeedback.textContent = "Préfixe correct. Vérifiez que le numéro est actif sur WhatsApp et joignable en permanence.";
+      }
+
+      phone.addEventListener("input", validatePhone);
+
+      country.addEventListener("change", () => {
+        city.replaceChildren();
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Choisir une ville";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        city.appendChild(placeholder);
+
+        (citiesByCountry[country.value] || []).forEach((cityName) => {
+          const option = document.createElement("option");
+          option.value = cityName;
+          option.textContent = cityName;
+          city.appendChild(option);
+        });
+
+        city.disabled = !citiesByCountry[country.value];
+        phoneTipIndex = 0;
+        renderPhoneTip();
+        validatePhone();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        feedback.textContent = "La création de compte n’est pas encore reliée à un service. Aucun compte n’a été créé.";
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

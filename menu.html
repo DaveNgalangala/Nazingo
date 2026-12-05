@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Gérez les plats et les prix de votre menu Nazingo.">
+  <title>Menu — Nazingo</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #19382f;
+      background: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #9bc548;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 120px, 1080px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding-top: 20px;
+    }
+
+    .back-link {
+      color: #64746d;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .back-link:hover {
+      color: #72952f;
+    }
+
+    main {
+      padding: 66px 0 64px;
+    }
+
+    .menu-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 90px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      color: #111;
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .menu-type {
+      margin: 3px 0 0;
+      color: #111;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .add-dish-button,
+    .confirm-button {
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #19382f;
+      color: #d9ff74;
+      cursor: pointer;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 750;
+      transition: background .18s ease;
+    }
+
+    .add-dish-button:hover {
+      background: #285447;
+    }
+
+    .add-dish-button {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 12px;
+      font-size: 1.5rem;
+    }
+
+    .confirm-button {
+      background: #d9ff74;
+      color: #19382f;
+    }
+
+    .confirm-button:hover {
+      background: #c5ed5a;
+    }
+
+    .dish-grid {
+      display: grid;
+      max-width: 760px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 40px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dish-grid[hidden] {
+      display: none;
+    }
+
+    .dish-card {
+      display: flex;
+      min-width: 0;
+      min-height: 350px;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 22px;
+      background: #19382f;
+      color: #fff;
+    }
+
+    .dish-image {
+      display: grid;
+      width: 100%;
+      aspect-ratio: 2.2 / 1;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 50% 50%, #fff8df 0 25%, #d9ff74 26% 38%, #fbfcf8 39% 51%, transparent 52%),
+        linear-gradient(135deg, #72952f, #c5ed5a);
+    }
+
+    img.dish-image {
+      display: block;
+      object-fit: cover;
+    }
+
+    .dish-image span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(25, 56, 47, .78);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .dish-name {
+      margin: 0;
+      color: #d9ff74;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      font-weight: 750;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .dish-price {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+    }
+
+    .dish-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .dish-action {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(229, 238, 231, .4);
+      border-radius: 8px;
+      background: transparent;
+      color: #e5eee7;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .dish-action:hover {
+      background: rgba(229, 238, 231, .1);
+    }
+
+    .dish-action.delete {
+      border-color: rgba(255, 190, 180, .55);
+      color: #ffd2ca;
+    }
+
+    .dish-action.delete:hover {
+      background: rgba(255, 190, 180, .12);
+    }
+
+    .empty-state {
+      padding: 24px;
+      border-radius: 14px;
+      background: #f4f6ef;
+      color: #64746d;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .page-feedback {
+      margin: 18px 0 0;
+      color: #64746d;
+      font-size: .86rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .page-feedback:empty {
+      display: none;
+    }
+
+    dialog {
+      width: min(100% - 32px, 460px);
+      max-width: none;
+      max-height: min(90vh, 720px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(229, 238, 231, .2);
+      border-radius: 18px;
+      background: #19382f;
+      color: #e5eee7;
+      box-shadow: 0 24px 80px rgba(14, 33, 27, .3);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 35, 29, .62);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-content {
+      padding: 28px;
+    }
+
+    .dialog-content h2 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .dialog-intro {
+      margin-bottom: 20px;
+      color: #c4d2cb;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .dish-form,
+    .field {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      gap: 7px;
+    }
+
+    label {
+      color: #e5eee7;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #dfe5d8;
+      border-radius: 11px;
+      background: #fff;
+      color: #19382f;
+      font: inherit;
+      font-size: .93rem;
+    }
+
+    input[type="file"] {
+      min-height: 44px;
+      padding: 8px;
+      color: #64746d;
+      font-size: .8rem;
+    }
+
+    input[type="file"]::file-selector-button {
+      margin-right: 10px;
+      padding: 6px 9px;
+      border: 0;
+      border-radius: 7px;
+      background: #f2f6eb;
+      color: #19382f;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .photo-preview {
+      width: 100%;
+      aspect-ratio: 2.2 / 1;
+      border-radius: 11px;
+      object-fit: cover;
+    }
+
+    .photo-preview[hidden] {
+      display: none;
+    }
+
+    .photo-help {
+      margin: 0;
+      color: #c4d2cb;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .remove-photo-button {
+      justify-self: start;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #d9ff74;
+      cursor: pointer;
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .remove-photo-button:hover {
+      color: #c5ed5a;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cancel-button {
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 1px solid rgba(229, 238, 231, .4);
+      border-radius: 10px;
+      background: transparent;
+      color: #e5eee7;
+      cursor: pointer;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 700;
+    }
+
+    .cancel-button:hover {
+      background: rgba(229, 238, 231, .1);
+    }
+
+    footer {
+      padding: 18px 0;
+      color: #849087;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 48px, 1080px);
+      }
+
+      .dish-grid {
+        gap: 24px;
+      }
+
+      .dish-card {
+        min-height: 0;
+        gap: 12px;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 24px, 1080px);
+      }
+
+      main {
+        padding: 48px 0;
+      }
+
+      .add-dish-button {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        padding: 0;
+      }
+
+      .dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+      }
+
+      .dish-card {
+        min-height: 0;
+        gap: 9px;
+        padding: 10px;
+        border-radius: 15px;
+      }
+
+      .dish-name {
+        font-size: clamp(.9rem, 4vw, 1.15rem);
+      }
+
+      .dish-price {
+        font-size: clamp(.8rem, 3.5vw, 1rem);
+      }
+
+      .dish-action {
+        width: 28px;
+        height: 28px;
+      }
+
+      .form-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="back-link" href="profile.html">Retour au profil</a>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="menu-name">
+      <div class="menu-heading">
+        <div>
+          <h1 id="menu-name">Big mando</h1>
+          <p class="menu-type" id="menu-type">Menu standard</p>
+        </div>
+        <button class="add-dish-button" id="add-dish" type="button" aria-label="Ajouter un plat" aria-haspopup="dialog" aria-controls="dish-dialog">+</button>
+      </div>
+
+      <ul class="dish-grid" id="dish-grid" aria-label="Plats de ce menu"></ul>
+      <p class="empty-state" id="empty-state" hidden>Aucun plat pour le moment. Ajoutez votre premier plat pour compléter ce menu.</p>
+      <p class="page-feedback" id="page-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Nazingo — Bon appétit !</div>
+  </footer>
+
+  <dialog id="dish-dialog" aria-labelledby="dish-dialog-title">
+    <div class="dialog-content">
+      <h2 id="dish-dialog-title">Ajouter un plat</h2>
+      <p class="dialog-intro" id="dish-dialog-intro">Saisissez le nom et le prix du plat.</p>
+      <form class="dish-form" id="dish-form">
+        <div class="field">
+          <label for="dish-name-input">Nom du plat</label>
+          <input id="dish-name-input" name="dish-name" type="text" maxlength="80" autocomplete="off" placeholder="Ex. Poulet braisé" required>
+        </div>
+        <div class="field">
+          <label for="dish-price-input">Prix (CDF)</label>
+          <input id="dish-price-input" name="dish-price" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex. 25000" required>
+        </div>
+        <div class="field">
+          <label for="dish-photo-input">Photo du plat (facultative)</label>
+          <input id="dish-photo-input" name="dish-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+          <p class="photo-help" id="photo-help" role="status" aria-live="polite">JPG, PNG ou WEBP, 1 Mo maximum.</p>
+          <img class="photo-preview" id="photo-preview" alt="" hidden>
+          <button class="remove-photo-button" id="remove-photo" type="button" hidden>Retirer la photo</button>
+        </div>
+        <div class="form-actions">
+          <button class="confirm-button" id="save-dish" type="submit">Ajouter le plat</button>
+          <button class="cancel-button" id="cancel-dish" type="button">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedName = params.get("name");
+      const requestedType = params.get("type");
+      const menuName = requestedName && requestedName.trim() ? requestedName.trim() : "Big mando";
+      const menuType = requestedType && requestedType.trim() ? requestedType.trim() : "Menu standard";
+      const menuId = params.get("id") || "example";
+      const storageKey = `nazingo-dishes:${menuId}`;
+      const menuNameElement = document.getElementById("menu-name");
+      const menuTypeElement = document.getElementById("menu-type");
+      const dishGrid = document.getElementById("dish-grid");
+      const emptyState = document.getElementById("empty-state");
+      const feedback = document.getElementById("page-feedback");
+      const addDishButton = document.getElementById("add-dish");
+      const dialog = document.getElementById("dish-dialog");
+      const dialogTitle = document.getElementById("dish-dialog-title");
+      const dialogIntro = document.getElementById("dish-dialog-intro");
+      const dishForm = document.getElementById("dish-form");
+      const dishNameInput = document.getElementById("dish-name-input");
+      const dishPriceInput = document.getElementById("dish-price-input");
+      const dishPhotoInput = document.getElementById("dish-photo-input");
+      const photoHelp = document.getElementById("photo-help");
+      const photoPreview = document.getElementById("photo-preview");
+      const removePhotoButton = document.getElementById("remove-photo");
+      const saveDishButton = document.getElementById("save-dish");
+      const cancelDishButton = document.getElementById("cancel-dish");
+      let dishes = [];
+      let editingDishId = null;
+      let selectedPhoto = "";
+      let photoReader = null;
+      const photoDataPattern = /^data:image\/(?:jpeg|png|webp);base64,/;
+
+      menuNameElement.textContent = menuName;
+      menuTypeElement.textContent = menuType;
+
+      function isDish(value) {
+        return value
+          && typeof value.id === "string"
+          && typeof value.name === "string"
+          && value.name.trim()
+          && typeof value.price === "number"
+          && Number.isFinite(value.price)
+          && value.price >= 0
+          && (value.photo === undefined || (typeof value.photo === "string" && photoDataPattern.test(value.photo)));
+      }
+
+      try {
+        const savedDishes = localStorage.getItem(storageKey);
+        if (savedDishes === null) {
+          dishes = [];
+        } else {
+          const parsedDishes = JSON.parse(savedDishes);
+          if (!Array.isArray(parsedDishes) || !parsedDishes.every(isDish)) {
+            throw new Error("Les données des plats sont invalides.");
+          }
+          dishes = parsedDishes;
+        }
+      } catch (error) {
+        dishes = [];
+        feedback.textContent = "Les plats n’ont pas pu être chargés depuis ce navigateur. Les changements risquent de ne pas être conservés.";
+      }
+
+      function saveDishes() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(dishes));
+          feedback.textContent = "Les changements ont été enregistrés dans ce navigateur.";
+        } catch (error) {
+          feedback.textContent = "Le navigateur n’a pas pu enregistrer les changements. Les plats restent visibles jusqu’à la fermeture de cette page.";
+        }
+      }
+
+      function formatPrice(price) {
+        return `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(price)} CDF`;
+      }
+
+      function createActionButton(label, action, dish) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `dish-action${action === "delete" ? " delete" : ""}`;
+        button.dataset.action = action;
+        button.dataset.id = dish.id;
+        button.textContent = action === "edit" ? "✎" : "×";
+        button.setAttribute("aria-label", `${label} ${dish.name}`);
+        return button;
+      }
+
+      function renderDishes() {
+        dishGrid.replaceChildren();
+        dishes.forEach((dish) => {
+          const listItem = document.createElement("li");
+          const card = document.createElement("article");
+          card.className = "dish-card";
+
+          let image;
+          if (dish.photo) {
+            image = document.createElement("img");
+            image.className = "dish-image";
+            image.src = dish.photo;
+            image.alt = `Photo du plat ${dish.name}`;
+          } else {
+            image = document.createElement("div");
+            image.className = "dish-image";
+            image.setAttribute("role", "img");
+            image.setAttribute("aria-label", `Illustration temporaire pour ${dish.name}`);
+            const imageLabel = document.createElement("span");
+            imageLabel.textContent = "Photo du plat";
+            image.appendChild(imageLabel);
+          }
+
+          const name = document.createElement("h2");
+          name.className = "dish-name";
+          name.textContent = dish.name;
+
+          const price = document.createElement("p");
+          price.className = "dish-price";
+          price.textContent = formatPrice(dish.price);
+
+          const actions = document.createElement("div");
+          actions.className = "dish-actions";
+          actions.append(
+            createActionButton("Modifier", "edit", dish),
+            createActionButton("Supprimer", "delete", dish)
+          );
+          card.append(image, name, price, actions);
+          listItem.appendChild(card);
+          dishGrid.appendChild(listItem);
+        });
+
+        emptyState.hidden = dishes.length > 0;
+        dishGrid.hidden = dishes.length === 0;
+      }
+
+      function openDishDialog(dish) {
+        resetPhotoSelection();
+        editingDishId = dish ? dish.id : null;
+        dishForm.reset();
+        dialogTitle.textContent = dish ? "Modifier le plat" : "Ajouter un plat";
+        dialogIntro.textContent = dish
+          ? "Modifiez le nom ou le prix de ce plat."
+          : "Saisissez le nom et le prix du plat.";
+        saveDishButton.textContent = dish ? "Enregistrer" : "Ajouter le plat";
+        if (dish) {
+          dishNameInput.value = dish.name;
+          dishPriceInput.value = String(dish.price);
+          selectedPhoto = dish.photo || "";
+          updatePhotoPreview();
+          photoHelp.textContent = selectedPhoto
+            ? "Photo actuelle. Choisissez un nouveau fichier pour la remplacer."
+            : "JPG, PNG ou WEBP, 1 Mo maximum.";
+        }
+        dialog.showModal();
+        dishNameInput.focus();
+      }
+
+      function updatePhotoPreview() {
+        photoPreview.hidden = !selectedPhoto;
+        removePhotoButton.hidden = !selectedPhoto;
+        if (selectedPhoto) {
+          photoPreview.src = selectedPhoto;
+        } else {
+          photoPreview.removeAttribute("src");
+        }
+      }
+
+      function resetPhotoSelection() {
+        if (photoReader && photoReader.readyState === FileReader.LOADING) {
+          photoReader.abort();
+        }
+        photoReader = null;
+        selectedPhoto = "";
+        dishPhotoInput.value = "";
+        photoHelp.textContent = "JPG, PNG ou WEBP, 1 Mo maximum.";
+        saveDishButton.disabled = false;
+        updatePhotoPreview();
+      }
+
+      function resetDishDialog() {
+        dishForm.reset();
+        editingDishId = null;
+        resetPhotoSelection();
+        addDishButton.focus();
+      }
+
+      addDishButton.addEventListener("click", () => {
+        openDishDialog(null);
+      });
+
+      cancelDishButton.addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("close", resetDishDialog);
+
+      dishPhotoInput.addEventListener("change", () => {
+        if (photoReader && photoReader.readyState === FileReader.LOADING) {
+          photoReader.abort();
+        }
+        photoReader = null;
+        saveDishButton.disabled = false;
+
+        const file = dishPhotoInput.files[0];
+        if (!file) {
+          return;
+        }
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          dishPhotoInput.value = "";
+          photoHelp.textContent = "Choisissez une image JPG, PNG ou WEBP.";
+          return;
+        }
+        if (file.size > 1_000_000) {
+          dishPhotoInput.value = "";
+          photoHelp.textContent = "La photo dépasse la limite de 1 Mo.";
+          return;
+        }
+
+        const reader = new FileReader();
+        photoReader = reader;
+        saveDishButton.disabled = true;
+        photoHelp.textContent = "Lecture de la photo…";
+        reader.addEventListener("load", () => {
+          if (photoReader !== reader) {
+            return;
+          }
+          photoReader = null;
+          saveDishButton.disabled = false;
+          if (typeof reader.result !== "string" || !photoDataPattern.test(reader.result)) {
+            photoHelp.textContent = "Cette photo n’a pas pu être lue. Réessayez.";
+            return;
+          }
+          selectedPhoto = reader.result;
+          photoHelp.textContent = `Photo sélectionnée : ${file.name}`;
+          updatePhotoPreview();
+        });
+        reader.addEventListener("error", () => {
+          if (photoReader !== reader) {
+            return;
+          }
+          photoReader = null;
+          saveDishButton.disabled = false;
+          dishPhotoInput.value = "";
+          photoHelp.textContent = "La lecture de la photo a échoué. Réessayez.";
+        });
+        reader.readAsDataURL(file);
+      });
+
+      removePhotoButton.addEventListener("click", () => {
+        resetPhotoSelection();
+        photoHelp.textContent = "La photo sera retirée lors de l’enregistrement.";
+      });
+
+      dishGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) {
+          return;
+        }
+
+        const dish = dishes.find((item) => item.id === button.dataset.id);
+        if (!dish) {
+          feedback.textContent = "Ce plat n’existe plus dans ce menu.";
+          renderDishes();
+          return;
+        }
+
+        if (button.dataset.action === "edit") {
+          openDishDialog(dish);
+          return;
+        }
+
+        if (button.dataset.action === "delete" && window.confirm(`Supprimer le plat « ${dish.name} » ?`)) {
+          dishes = dishes.filter((item) => item.id !== dish.id);
+          saveDishes();
+          renderDishes();
+          addDishButton.focus();
+        }
+      });
+
+      dishForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (photoReader) {
+          photoHelp.textContent = "Attendez la fin du chargement de la photo.";
+          return;
+        }
+        const name = dishNameInput.value.trim();
+        const price = Number(dishPriceInput.value);
+        if (!name || !Number.isSafeInteger(price) || price < 0) {
+          feedback.textContent = "Saisissez un nom de plat et un prix entier valide.";
+          return;
+        }
+
+        if (editingDishId) {
+          const dish = dishes.find((item) => item.id === editingDishId);
+          if (!dish) {
+            feedback.textContent = "Ce plat n’existe plus dans ce menu.";
+            dialog.close();
+            return;
+          }
+          dish.name = name;
+          dish.price = price;
+          if (selectedPhoto) {
+            dish.photo = selectedPhoto;
+          } else {
+            delete dish.photo;
+          }
+        } else {
+          const dish = {
+            id: `dish-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            name,
+            price
+          };
+          if (selectedPhoto) {
+            dish.photo = selectedPhoto;
+          }
+          dishes.push(dish);
+        }
+
+        saveDishes();
+        renderDishes();
+        dialog.close();
+      });
+
+      renderDishes();
+    })();
+  </script>
+</body>
+</html>
