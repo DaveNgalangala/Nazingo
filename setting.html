@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#f4f6ef">
   <meta name="description" content="Gérez la sécurité et les préférences de votre compte Nazingo.">
   <title>Paramètres — Nazingo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
   <style>
     :root {
       font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -53,16 +56,33 @@
 
     .topbar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
 
     .back-link {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid #dfe5d8;
+      border-radius: 14px;
+      background: #fbfcf8;
       color: #64746d;
-      font-size: .9rem;
-      font-weight: 650;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
     }
 
-    .back-link:hover,
+    .back-link:hover {
+      border-color: #cbd7bd;
+      background: #f2f6eb;
+      color: #72952f;
+    }
+
+    .material-symbols-outlined {
+      font-size: 24px;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      line-height: 1;
+    }
+
     .legal-link:hover {
       color: #72952f;
     }
@@ -323,7 +343,8 @@
       }
 
       .back-link {
-        font-size: .82rem;
+        width: 42px;
+        height: 42px;
       }
     }
 
@@ -352,7 +373,9 @@
 <body>
   <header>
     <div class="container topbar">
-      <a class="back-link" href="profile.html">Retour au profil</a>
+      <a class="back-link" href="profile.html" aria-label="Retour au profil" title="Retour au profil">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
     </div>
   </header>
 
@@ -416,7 +439,7 @@
             <h2 id="logout-title">Déconnexion</h2>
             <p>Retourner à la page de connexion.</p>
           </div>
-          <a class="logout-button" href="../connexion.html">Se déconnecter</a>
+          <a class="logout-button" href="connexion.html">Se déconnecter</a>
         </section>
 
         <p class="demo-note">Cette maquette ne gère pas encore de compte ou de session réelle. Le mot de passe ne sera pas modifié.</p>

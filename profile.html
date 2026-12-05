@@ -49,6 +49,8 @@
     }
 
     header {
+      position: relative;
+      z-index: 5;
       padding: 18px 0;
     }
 
@@ -56,31 +58,83 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 16px;
     }
 
-    .back-link {
-      color: #64746d;
-      font-size: .95rem;
-      font-weight: 650;
+    .profile-menu {
+      position: relative;
     }
 
-    .settings-link {
-      padding: 8px 14px;
+    .profile-menu-toggle {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-content: center;
+      gap: 5px;
       border: 1px solid #dfe5d8;
-      border-radius: 999px;
-      color: #19382f;
-      font-size: .88rem;
-      font-weight: 700;
+      border-radius: 14px;
+      background: #fbfcf8;
+      cursor: pointer;
       transition: background .18s ease, border-color .18s ease;
     }
 
-    .settings-link:hover {
+    .profile-menu-toggle:hover {
       border-color: #cbd7bd;
       background: #f2f6eb;
     }
 
-    .back-link:hover {
+    .profile-menu-toggle span {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: #19382f;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .profile-menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .profile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .profile-menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .profile-nav {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 6;
+      display: grid;
+      width: min(240px, calc(100vw - 32px));
+      gap: 4px;
+      padding: 8px;
+      border: 1px solid #e3e8dc;
+      border-radius: 16px;
+      background: #fbfcf8;
+      box-shadow: 0 16px 38px rgba(25, 56, 47, .14);
+    }
+
+    .profile-nav[hidden] {
+      display: none;
+    }
+
+    .profile-nav-link {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #19382f;
+      font-size: .9rem;
+      font-weight: 650;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .profile-nav-link:hover {
+      background: #f2f6eb;
       color: #72952f;
     }
 
@@ -450,8 +504,17 @@
 <body>
   <header>
     <div class="container topbar">
-      <a class="settings-link" href="setting.html">Paramètres</a>
-      <a class="back-link" href="../index.html">Retour à l’accueil</a>
+      <div class="profile-menu">
+        <button class="profile-menu-toggle" id="profile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="profile-nav" aria-expanded="false">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav class="profile-nav" id="profile-nav" aria-label="Navigation du profil" hidden>
+          <a class="profile-nav-link" href="setting.html">Paramètres</a>
+          <a class="profile-nav-link" href="#menu-list">Mes menus</a>
+        </nav>
+      </div>
     </div>
   </header>
   <main class="container">
@@ -535,6 +598,8 @@
 
   <script>
     (() => {
+      const profileMenuToggle = document.getElementById("profile-menu-toggle");
+      const profileNav = document.getElementById("profile-nav");
       const menuDialog = document.getElementById("menu-dialog");
       const openButton = document.getElementById("open-menu-form");
       const cancelButton = document.getElementById("cancel-menu");
@@ -544,6 +609,36 @@
       const menuList = document.getElementById("menu-list");
       const emptyMenus = document.getElementById("empty-menus");
       const menuFeedback = document.getElementById("menu-feedback");
+
+      function closeProfileMenu() {
+        profileNav.hidden = true;
+        profileMenuToggle.setAttribute("aria-expanded", "false");
+        profileMenuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      }
+
+      profileMenuToggle.addEventListener("click", () => {
+        const isOpen = profileMenuToggle.getAttribute("aria-expanded") === "true";
+        profileNav.hidden = isOpen;
+        profileMenuToggle.setAttribute("aria-expanded", String(!isOpen));
+        profileMenuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      });
+
+      profileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeProfileMenu);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".profile-menu") && profileMenuToggle.getAttribute("aria-expanded") === "true") {
+          closeProfileMenu();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && profileMenuToggle.getAttribute("aria-expanded") === "true") {
+          closeProfileMenu();
+          profileMenuToggle.focus();
+        }
+      });
 
       function resetMenuForm() {
         menuForm.reset();
